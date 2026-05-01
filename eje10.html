@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 10 - Página Completa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        /* ========== ENCABEZADO ========== */
+        
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        header .foto-perfil {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            margin-bottom: 20px;
+            object-fit: cover;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        /* ========== CONTENEDOR PRINCIPAL ========== */
+        
+        .contenedor {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 30px;
+        }
+        /* ========== CONTENIDO PRINCIPAL ========== */
+        
+        .contenido-principal {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .seccion {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .seccion h2 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #2a5298;
+        }
+        
+        .seccion p {
+            text-align: justify;
+        }
+        
+        .habilidades {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .habilidad {
+            background: #e8f4fd;
+            color: #1e3c72;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .experiencia-item {
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 3px solid #2a5298;
+        }
+        
+        .experiencia-item h3 {
+            color: #1e3c72;
+            margin-bottom: 5px;
+        }
+        
+        .experiencia-item .fecha {
+            color: #666;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+        /* ========== BARRA LATERAL ========== */
+        
+        .barra-lateral {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .widget {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .widget h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .info-item .icono {
+            width: 30px;
+            color: #2a5298;
+            font-size: 1.2rem;
+        }
+        
+        .info-item span {
+            color: #555;
+        }
+        
+        .redes-sociales {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .red {
+            width: 40px;
+            height: 40px;
+            background: #1e3c72;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        
+        .red:hover {
+            background: #2a5298;
+        }
+        
+        .curriculum {
+            display: inline-block;
+            background: #2a5298;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        
+        .curriculum:hover {
+            background: #1e3c72;
+        }
+        /* ========== PIE DE PÁGINA ========== */
+        
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 30px;
+        }
+        
+        footer p {
+            margin-bottom: 10px;
+        }
+        
+        footer .links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        footer a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+        }
+        
+        footer a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+        /* ========== MEDIA QUERIES ========== */
+        
+        @media screen and (max-width: 768px) {
+            .contenedor {
+                grid-template-columns: 1fr;
+            }
+            header h1 {
+                font-size: 1.8rem;
+            }
+            header .foto-perfil {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ENCABEZADO -->
+    <header>
+        <img src="https://picsum.photos/200" alt="Foto de perfil" class="foto-perfil">
+        <h1>Willian Humberto Rivadeneira Concha</h1>
+        <p class="subtitle">Estudiante de Sistemas Inteligentes | 3er Semestre</p>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="contenedor">
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="contenido-principal">
+            <section class="seccion">
+                <h2>Sobre Mí</h2>
+                <p>
+                    Soy estudiante del Instituto Superior Tecnológico Boliviano (I.S.T. Bolivariano), cursando la carrera de Sistemas Inteligentes en el 3er semestre. Me apasiona la tecnología y el desarrollo de aplicaciones innovadoras. Busco constantemente aprender nuevas
+                    tecnologías y mejorar mis habilidades de programación.
+                </p>
+            </section>
+
+            <section class="seccion">
+                <h2>Formación Académica</h2>
+                <div class="experiencia-item">
+                    <h3>Instituto Superior Tecnológico Boliviano</h3>
+                    <p>Carrera: Sistemas Inteligentes</p>
+                    <p class="fecha">2024 - Actualidad | 3er Semestre</p>
+                </div>
+                <div class="experiencia-item">
+                    <h3>Bachiller en Ciencias</h3>
+                    <p class="fecha">2023</p>
+                </div>
+            </section>
+
+            <section class="seccion">
+                <h2>Habilidades</h2>
+                <div class="habilidades">
+                    <span class="habilidad">HTML</span>
+                    <span class="habilidad">CSS</span>
+                    <span class="habilidad">JavaScript</span>
+                    <span class="habilidad">Python</span>
+                    <span class="habilidad">Base de Datos</span>
+                    <span class="habilidad">Programación Web</span>
+                </div>
+            </section>
+
+            <section class="seccion">
+                <h2>Mis Metas</h2>
+                <p>
+                    Mi objetivo es convertirme en un profesional de la tecnología, especializándome en inteligencia artificial y desarrollo de sistemas inteligentes. Planeo contribuir en proyectos tecnológicos innovadores que beneficien a la sociedad.
+                </p>
+            </section>
+        </main>
+
+        <!-- BARRA LATERAL -->
+        <aside class="barra-lateral">
+            <div class="widget">
+                <h3>Información Personal</h3>
+                <div class="info-item">
+                    <span class="icono">📅</span>
+                    <span>24 años</span>
+                </div>
+                <div class="info-item">
+                    <span class="icono">📍</span>
+                    <span>Santa Cruz, Bolivia</span>
+                </div>
+                <div class="info-item">
+                    <span class="icono">📧</span>
+                    <span>willian@email.com</span>
+                </div>
+                <div class="info-item">
+                    <span class="icono">🎓</span>
+                    <span>Sistemas Inteligentes</span>
+                </div>
+            </div>
+
+            <div class="widget">
+                <h3>Redes Sociales</h3>
+                <div class="redes-sociales">
+                    <a href="https://facebook.com" class="red" target="_blank">F</a>
+                    <a href="https://instagram.com" class="red" target="_blank">I</a>
+                    <a href="https://twitter.com" class="red" target="_blank">T</a>
+                    <a href="https://linkedin.com" class="red" target="_blank">L</a>
+                </div>
+            </div>
+
+            <div class="widget">
+                <h3>Descargar CV</h3>
+                <p>Obtén una copia de mi currículum vitae.</p>
+                <a href="#" class="curriculum">Descargar CV</a>
+            </div>
+        </aside>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <p>© 2026 Willian Humberto Rivadeneira Concha</p>
+        <p>I.S.T. Bolivariano - Sistemas Inteligentes</p>
+        <div class="links">
+            <a href="index.html">Inicio</a>
+            <a href="ej01.html">Ejercicio 1</a>
+            <a href="ej05.html">Biografía</a>
+            <a href="eje09.html">Galería</a>
+        </div>
+    </footer>
+</body>
+
+</html>

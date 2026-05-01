@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 7 - Diseño de Navegación</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+        /* Barra de navegación horizontal */
+        
+        .navbar {
+            background-color: #2c3e50;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            padding: 15px 0;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 20px;
+        }
+        
+        .nav-links a {
+            color: #ecf0f1;
+            text-decoration: none;
+            padding: 15px 10px;
+            display: block;
+            transition: background-color 0.3s;
+        }
+        /* Enlaces internos - estilo normal */
+        
+        .nav-links a:hover {
+            background-color: #34495e;
+        }
+        /* Enlaces externos - estilo diferente */
+        
+        .social-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .social-links li {
+            margin-left: 15px;
+        }
+        
+        .social-links a {
+            color: #3498db;
+            text-decoration: none;
+            padding: 15px 10px;
+            display: block;
+        }
+        
+        .social-links a:hover {
+            color: #2980b9;
+        }
+        /* Estado active - cambia de color al hacer clic */
+        
+        .nav-links a:active {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .social-links a:active {
+            color: #c0392b;
+        }
+        /* Contenido de la página */
+        
+        .contenido {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        
+        .seccion {
+            background-color: white;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .seccion h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .seccion p {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .volver {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .volver a {
+            color: #e74c3c;
+            text-decoration: none;
+            font-size: 18px;
+        }
+        
+        .volver a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Barra de navegación horizontal -->
+    <nav class="navbar">
+        <div class="logo">Mi Navegación</div>
+
+        <!-- Enlaces internos a secciones del ejercicio 5 -->
+        <ul class="nav-links">
+            <li><a href="eje05.html#sobre-mi">Sobre Mí</a></li>
+            <li><a href="eje05.html#gustos">Mis Gustos</a></li>
+            <li><a href="eje05.html#metas">Mis Metas</a></li>
+        </ul>
+
+        <!-- Enlaces externos a redes sociales -->
+        <ul class="social-links">
+            <li><a href="https://www.facebook.com" target="_blank">Facebook</a></li>
+            <li><a href="https://www.instagram.com" target="_blank">Instagram</a></li>
+            <li><a href="https://twitter.com" target="_blank">Twitter</a></li>
+        </ul>
+    </nav>
+
+    <!-- Contenido de la página -->
+    <div class="contenido">
+        <div class="seccion" id="sobre-mi">
+            <h2>Sección 1: Sobre Mí</h2>
+            <p>Esta es la primera sección de la página de navegación. Los enlaces superiores te llevan a las diferentes secciones del Ejercicio 5 (biografía).</p>
+        </div>
+
+        <div class="seccion" id="gustos">
+            <h2>Sección 2: Mis Gustos</h2>
+            <p>Esta es la segunda sección. La barra de navegación contiene enlaces internos que apuntan a secciones específicas de otro archivo.</p>
+        </div>
+
+        <div class="seccion" id="metas">
+            <h2>Sección 3: Mis Metas</h2>
+            <p>Esta es la tercera sección. Los enlaces de redes sociales son externos y se abren en una nueva pestaña.</p>
+        </div>
+
+        <div class="volver">
+            <p><a href="index.html">← Volver al menú</a></p>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 6 - Diseño de Caja</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #d5f5e3;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .caja {
+            width: 500px;
+            background-color: #2e86de;
+            border: 5px solid #1e3799;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        
+        .caja h1 {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .caja p {
+            color: #fffacd;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+        
+        .slider-container {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .slider-container label {
+            color: white;
+            font-size: 16px;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        input[type="range"] {
+            width: 100%;
+            height: 15px;
+            border-radius: 10px;
+            background: #d3d3d3;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: #f39c12;
+            cursor: pointer;
+        }
+        
+        input[type="range"]::-moz-range-thumb {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: #f39c12;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .valor {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        
+        .volver {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .volver a {
+            color: #1e3799;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .volver a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="caja">
+        <h1>Diseño de Caja</h1>
+        <p>Usa el slider para ajustar el valor</p>
+
+        <div class="slider-container">
+            <label for="miSlider">Selecciona un valor (0-100):</label>
+            <input type="range" id="miSlider" name="miSlider" min="0" max="100" value="50" oninput="document.getElementById('valor').innerText = this.value">
+        </div>
+
+        <div class="valor">Valor: <span id="valor">50</span></div>
+
+        <div class="volver">
+            <p><a href="index.html">← Volver al menú</a></p>
+        </div>
+    </div>
+</body>
+
+</html>
